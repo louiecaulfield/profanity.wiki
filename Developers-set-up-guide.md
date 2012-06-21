@@ -1,0 +1,161 @@
+This page is intended for those who are interested in developing/testing/helping out with Profanity.  It starts from the assumption that you're a Windows user and know nothing about Linux, Git, or C development.  So you can skip down a bit if you already know something about them.
+
+I haven't gone into detail where the instruction for something can be found elsewhere, but have tried to link to them where possible.
+
+# Linux
+
+Profanity should in theory work on [Cygwin](http://www.cygwin.com/) on Windows, in practice I doubt it will happen.  It should also in theory work on a Mac, but I don't have one, so any help there would be welcome.
+
+So the easiest place to start is on Linux. My distribution of choice is [Arch](http://www.archlinux.org/) but it will work fine on any.  The easiest to get up and running with is [Ubuntu](http://www.ubuntu.com/).
+
+As a side note, try out [Awesome](http://awesome.naquadah.org/), if you want to get into the world of [tiling window managers](http://awesome.naquadah.org/images/6mon.medium.png), but that's completely optional.  Ubuntu comes with [GNOME](http://www.gnome.org/gnome-3/) which will be familiar to Windows users.
+
+If you don't have a spare machine, you can get [VirtualBox](https://www.virtualbox.org/) and install it in a virtual machine.  Virtual box is very easy to set up and use.
+
+## Install a Jabber server
+
+You'll need a local Jabber server to test against. I'm using [Prosody](http://prosody.im/) which was easy to install and configure.
+
+## Install a Jabber client
+
+You'll also need a robust Jabber client so you can send messages back and forth to Profanity.  Most people use [Pidgin](http://www.pidgin.im/).
+
+# Git
+
+All you need is the Git core package for your distribution.
+
+Test it out by trying to clone a copy of the Profanity repository, create a directory in your home directory called `projects-git` or something similar, go into it and run:
+
+`git clone https://github.com/boothj5/profanity.git`
+
+This will create a folder called `profanity` and create a copy of the repository in it.
+
+If you want to contribute you'll also need a GitHub account, so if you don't have one yet, get one!  Since I have a free account, we can't have more than one collaborator on my Profanity repository, but you can fork it, make changes to your own repository and submit pull requests.
+
+GitHub has plenty of information on the basics of [Using Git, and forking](https://help.github.com/).
+
+# Dependencies
+
+Before getting into the libraries used and how to install and use them, I have only one book recommendation [The C Programming Language](http://www.amazon.co.uk/The-Programming-Language-2nd-Edition/dp/0131103628) by Kernighan and Ritchie, known a K&R.  It's old, but it's short and easy to read, and the language has changed so little that the fundamentals are still the same.
+
+Profanity has a number of dependencies, in the form of third party libraries.
+
+## C libraries in general
+
+C libraries are supplied in the form of a binary or 'object' file, which you usually find in `/usr/lib` on a Linux system.  Take a look in there and you'll see all the libraries installed on your system.
+
+The binary is enough to use the library in other compiled programs.
+
+If you want to develop and compile something using the library (as we do), you need the interface or _header_ file associated with the library.  This just means you can include the header file in your code, and use the functions that it exposes. Without that header file, the compiler cannot tell that the functions you call a part of any library, you'll get all sorts of compilation errors about things not being defined, or being defined for the first time.
+
+The header files are usually found in `/usr/include` on most Linux systems.
+
+So to develop against a library you need the headers, to just use the library on your system you only need the binaries.
+
+For more info have a look at the [Linux documentation](http://tldp.org/HOWTO/Program-Library-HOWTO/index.html).
+
+When installing libraries, most distributions have two packages, a binary package which installs only the object files (usually named `libsomething`) and a development package which also installs the header files (usually named `libsomething-dev`).
+
+## ncurses
+
+[NCurses](http://www.gnu.org/software/ncurses/) is used for interacting with the terminal window, it basically supplies functions to print to the terminal, get input, create windows (areas in the UI) and move the cursor around.
+
+Most of the usage of NCurses can be found in [windows.c](https://github.com/boothj5/profanity/blob/master/windows.c).  For example:
+
+```C
+wattron(_cons_win, COLOR_PAIR(6));
+wprintw(_cons_win, "%s\n", msg);
+wattroff(_cons_win, COLOR_PAIR(6));
+```
+
+Means **W**indow **ATTR**ibute **ON**, where `_cons_win` is the name of an NCurses window, `COLOR_PAIR(6)` is an attribute representing foreground and background colour.  Then we **W**indow **PRINT** **W**ord to the `_cons_win` window, the text stored in `msg`.  And then we switch of the attribute.
+
+The `"%s\n"` is a [format string](http://www.cprogramming.com/tutorial/printf-format-strings.html), the same as the standard C `printf` function.  `%s` is a place holder for the `msg` string, and `\n` is a newline character.
+
+Any source file wishing to use NCurses will include the header file:
+
+```C
+#include <ncurses.h>
+```
+
+The difference between using angle brackets or quotes around the header filename, is to do with where the compiler will look.  Angle brackets will look on the system path (and probably end up in `/usr/include/`), quotes means a path name relative to the source file itself.
+
+## libstrophe
+
+[Libstrophe](http://strophe.im/libstrophe/) takes care of all the details of talking to a Jabber server, or more precisely, its an [XMPP](http://xmpp.org/about-xmpp/) library.  It does the low level networking and provides an interface for creating and dealing with XMPP Stanzas (XML fragments).
+
+The source code is also [available on GitHub](https://github.com/metajack/libstrophe).
+
+All of the code that interacts with libstrophe can be found in [jabber.c](https://github.com/boothj5/profanity/blob/master/jabber.c).  For example:
+
+```C
+void jabber_send(const char * const msg, const char * const recipient)
+{
+    char *coded_msg = str_replace(msg, "&", "&amp;");
+
+    xmpp_stanza_t *reply, *body, *text;
+
+    reply = xmpp_stanza_new(jabber_conn.ctx);
+    xmpp_stanza_set_name(reply, "message");
+    xmpp_stanza_set_type(reply, "chat");
+    xmpp_stanza_set_attribute(reply, "to", recipient);
+
+    body = xmpp_stanza_new(jabber_conn.ctx);
+    xmpp_stanza_set_name(body, "body");
+
+    text = xmpp_stanza_new(jabber_conn.ctx);
+    xmpp_stanza_set_text(text, coded_msg);
+    xmpp_stanza_add_child(body, text);
+    xmpp_stanza_add_child(reply, body);
+
+    xmpp_send(jabber_conn.conn, reply);
+    xmpp_stanza_release(reply);
+}
+```
+
+Will create and send a message `msg` to the recipient `recipient` by using the libtrophe API to create (`xmpp_stanza_new`), manipulate (`xmpp_stanza_set_name` for example) and send (`xmpp_send`) the message.
+
+Documentation can be created (similar to Javadoc), by getting the source code (cloning it like we did Profanity) and running
+
+`doxygen` 
+
+In the project directory.  You will need [doxygen](http://www.stack.nl/~dimitri/doxygen/) installed on your system if you don't already have it.
+
+Libstophe has its own set of dependencies to compile and to run, these are documented in the project's [README](https://github.com/metajack/libstrophe/blob/master/README.markdown).
+
+Generally we only need the binaries installed, but there is no binary package available, so you have to get the code and build and install it yourself according to the instructions in the README.  It's also handy to have the source for figuring out whats going in, debugging etc.
+
+## GLib
+
+C doesn't provide much in the way of standard APIs for common data structures.  There is nothing anywhere close to the Collections framework in Java for example, and there is no (or very little) automatic memory management.
+
+When Profanity development started, everything was implemented from scratch, meaning implementing data structures such as linked lists and dealing with all the memory management needs around them.
+
+After a while it became obvious that those data structures should be made generic and reused, rather than rewriting them each time they were needed.  This seemed like a good point to see if there were any well respected libraries out there that could do the work.
+
+[GLib](http://developer.gnome.org/glib/) seemed like a good choice, its does a lot that C doesn't do on its own, its now used in Profanity for a lot of the data structures (such as [singly](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html) and [double](http://developer.gnome.org/glib/2.32/glib-Doubly-Linked-Lists.html) linked lists) and also for reading and writing user preferences to a file using the [key-value file parser](http://developer.gnome.org/glib/2.32/glib-Key-value-file-parser.html).
+
+It's still more involved than using say the Java Collections Framework and still needs you to think about memory management, but its well written, well tested and very popular.  I recommend downloading the source and having a look at some of it.
+
+GLib is now used all over Profanity, for example, the [prof_autocomplete.c](https://github.com/boothj5/profanity/blob/master/prof_autocomplete.c) module is a generic text autocompleter that stores entries in a linked list and allows you to tab through them after typing the first few letters of one or more entries.  This autocompleter is used for autocompleting commands, recipient names, and login details using the tab key so you don't have to type everything.  The basic data structure uses [GSList](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html):
+
+```C
+struct p_autocomplete_t {
+    GSList *items;
+    GSList *last_found;
+    gchar *search_str;
+    PStrFunc str_func;
+    PCopyFunc copy_func;
+    PEqualDeepFunc equal_deep_func;
+    GDestroyNotify free_func;
+};
+```
+
+Which is then manipulated using the GLib functions:
+
+```C
+    if (ac->items == NULL) {
+        ac->items = g_slist_append(ac->items, item);
+        return TRUE;
+```
+
