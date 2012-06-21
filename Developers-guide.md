@@ -170,3 +170,11 @@ Any source file wishing to use GLib will include the header file:
 ```C
 #include <glib.h>
 ```
+
+## head-unit
+
+[head-unit](https://github.com/boothj5/head-unit) is a very simple unit testing framework I wrote whilst learning C.  It's only required if you wish to run the unit tests on Profanity.
+
+The instructions for installing it are on the projects [README](https://github.com/boothj5/head-unit/blob/master/README.md).  If you're on Ubuntu, the debian binary package download is the quickest option and will install a pre-built version in `/usr/lib` and `/usr/include`.
+
+If you build and install manually, you'll need `lib` and `include` directories in your home directory as that's where it currently puts the binary and header files.
