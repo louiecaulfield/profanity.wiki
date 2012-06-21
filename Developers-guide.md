@@ -125,6 +125,12 @@ Libstophe has its own set of dependencies to compile and to run, these are docum
 
 Generally we only need the binaries installed, but there is no binary package available, so you have to get the code and build and install it yourself according to the instructions in the README.  It's also handy to have the source for figuring out whats going in, debugging etc.
 
+Any source file wishing to use libstrophe will include the header file:
+
+```C
+#include <strophe.h>
+```
+
 ## GLib
 
 C doesn't provide much in the way of standard APIs for common data structures.  There is nothing anywhere close to the Collections framework in Java for example, and there is no (or very little) automatic memory management.
@@ -159,3 +165,8 @@ Which is then manipulated using the GLib functions:
         return TRUE;
 ```
 
+Any source file wishing to use GLib will include the header file:
+
+```C
+#include <glib.h>
+```
