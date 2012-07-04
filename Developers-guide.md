@@ -173,11 +173,11 @@ Any source file wishing to use GLib will include the header file:
 #include <glib.h>
 ```
 
-Whenever you see something name `g_` it's likely to be from GLib.
+Whenever you see something named with the `g_` prefix, it's likely to be from GLib.
 
 ## Libnotify
 
-[libnotify](http://developer.gnome.org/libnotify/) is a small library (again by the GNU project) for sending desktop notification to the desktop notification server if one exists.  Profanity uses it to show pop ups in the system tray when incoming messages are received.
+[libnotify](http://developer.gnome.org/libnotify/) is a small library (again by the GNU project) for sending desktop notifications to the desktop notification server if one exists.  Profanity uses it to show pop ups in the system tray when incoming messages are received.
 
 It's all pretty much done by one function in [windows.c](https://github.com/boothj5/profanity/blob/master/windows.c) when a message is received. 
 
