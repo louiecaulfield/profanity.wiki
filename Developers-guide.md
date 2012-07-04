@@ -1,6 +1,6 @@
 This page is intended for those who are interested in developing/testing/helping out with Profanity.  It starts from the assumption that you're a Windows user and know nothing about Linux, Git, or C development.  So you can skip down a bit if you already know something about them.
 
-I haven't gone into detail where the instruction for something can be found elsewhere, but have tried to link to them where possible.
+I haven't gone into detail where the instructions for something can be found elsewhere, but have tried to link to them where possible.
 
 # Linux
 
@@ -10,11 +10,13 @@ So the easiest place to start is on Linux. My distribution of choice is [Arch](h
 
 As a side note, try out [Awesome](http://awesome.naquadah.org/), if you want to get into the world of [tiling window managers](http://awesome.naquadah.org/images/6mon.medium.png), but that's completely optional.  Ubuntu comes with [GNOME](http://www.gnome.org/gnome-3/) which will be familiar to Windows users.
 
-If you don't have a spare machine, you can get [VirtualBox](https://www.virtualbox.org/) and install it in a virtual machine.  Virtual box is very easy to set up and use.
+If you don't have a spare machine, you can get [VirtualBox](https://www.virtualbox.org/) and install Linux in a virtual machine.  Virtual box is easy to set up and use.
+
+Google `sudo apt-get install` to find out how to install software on your Ubuntu system.
 
 ## Install a Jabber server
 
-You'll need a local Jabber server to test against. I'm using [Prosody](http://prosody.im/) which was easy to install and configure.
+You'll need a local Jabber server to test against. I'm using [Prosody](http://prosody.im/) which was easy to install and configure.  Docs are all on the website.
 
 ## Install a Jabber client
 
@@ -22,7 +24,7 @@ You'll also need a robust Jabber client so you can send messages back and forth 
 
 # Git
 
-All you need is the Git core package for your distribution.
+Install Git for your distribution.
 
 Test it out by trying to clone a copy of the Profanity repository, create a directory in your home directory called `projects-git` or something similar, go into it and run:
 
@@ -30,13 +32,13 @@ Test it out by trying to clone a copy of the Profanity repository, create a dire
 
 This will create a folder called `profanity` and create a copy of the repository in it.
 
-If you want to contribute you'll also need a GitHub account, so if you don't have one yet, get one!  Since I have a free account, we can't have more than one collaborator on my Profanity repository, but you can fork it, make changes to your own repository and submit pull requests.
+If you want to contribute you'll also need a GitHub account.  Since I have a free account, we can't have more than one collaborator on my Profanity repository, but you can fork it, make changes to your own repository and submit pull requests.
 
 GitHub has plenty of information on the basics of [Using Git, and forking](https://help.github.com/).
 
 # Dependencies
 
-Before getting into the libraries used and how to install and use them, I have only one book recommendation [The C Programming Language](http://www.amazon.co.uk/The-Programming-Language-2nd-Edition/dp/0131103628) by Kernighan and Ritchie, known a K&R.  It's old, but it's short and easy to read, and the language has changed so little that the fundamentals are still the same.
+Before getting into the libraries used and how to install and use them, I have only one book recommendation [The C Programming Language](http://www.amazon.co.uk/The-Programming-Language-2nd-Edition/dp/0131103628) by Brian Kernighan and Dennis Ritchie.  It's old, but it's short and easy to read, and the language has changed so little that the fundamentals are still the same.
 
 Profanity has a number of dependencies, in the form of third party libraries.
 
@@ -46,7 +48,7 @@ C libraries are supplied in the form of a binary or 'object' file, which you usu
 
 The binary is enough to use the library in other compiled programs.
 
-If you want to develop and compile something using the library (as we do), you need the interface or _header_ file associated with the library.  This just means you can include the header file in your code, and use the functions that it exposes. Without that header file, the compiler cannot tell that the functions you call a part of any library, you'll get all sorts of compilation errors about things not being defined, or being defined for the first time.
+If you want to develop and compile something using the library (as we do), you need the interface or _header_ file associated with the library.  This just means you can include the header file in your code, and use the functions that it exposes. Without that header file, the compiler cannot tell that the functions you call a part of any library, you'll get compilation errors about things not being defined, or being defined for the first time.
 
 The header files are usually found in `/usr/include` on most Linux systems.
 
@@ -54,7 +56,7 @@ So to develop against a library you need the headers, to just use the library on
 
 For more info have a look at the [Linux documentation](http://tldp.org/HOWTO/Program-Library-HOWTO/index.html).
 
-When installing libraries, most distributions have two packages, a binary package which installs only the object files (usually named `libsomething`) and a development package which also installs the header files (usually named `libsomething-dev`).
+When installing libraries, most distributions have two packages, a binary package (usually named `libsomething`) which installs only the object files and a development package (usually named `libsomething-dev`) which also installs the header files.
 
 ## ncurses
 
@@ -78,7 +80,7 @@ Any source file wishing to use NCurses will include the header file:
 #include <ncurses.h>
 ```
 
-The difference between using angle brackets or quotes around the header filename, is to do with where the compiler will look.  Angle brackets will look on the system path (and probably end up in `/usr/include/`), quotes means a path name relative to the source file itself.
+The difference between using angle brackets or quotes around the header filename, is to do with where the compiler (actually the preprocessor) will look.  Angle brackets will look on the preprocessor's path (and probably end up in `/usr/include/`), quotes means a path name relative to the source file itself.
 
 ## libstrophe
 
@@ -123,7 +125,7 @@ In the project directory.  You will need [doxygen](http://www.stack.nl/~dimitri/
 
 Libstophe has its own set of dependencies to compile and to run, these are documented in the project's [README](https://github.com/metajack/libstrophe/blob/master/README.markdown).
 
-Generally we only need the binaries installed, but there is no binary package available, so you have to get the code and build and install it yourself according to the instructions in the README.  It's also handy to have the source for figuring out whats going in, debugging etc.
+There is no binary package available, so you have to get the code and build and install it yourself according to the instructions in the README.
 
 Any source file wishing to use libstrophe will include the header file:
 
@@ -139,7 +141,7 @@ When Profanity development started, everything was implemented from scratch, mea
 
 After a while it became obvious that those data structures should be made generic and reused, rather than rewriting them each time they were needed.  This seemed like a good point to see if there were any well respected libraries out there that could do the work.
 
-[GLib](http://developer.gnome.org/glib/) seemed like a good choice, its does a lot that C doesn't do on its own, its now used in Profanity for a lot of the data structures (such as [singly](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html) and [double](http://developer.gnome.org/glib/2.32/glib-Doubly-Linked-Lists.html) linked lists) and also for reading and writing user preferences to a file using the [key-value file parser](http://developer.gnome.org/glib/2.32/glib-Key-value-file-parser.html).
+[GLib](http://developer.gnome.org/glib/) seemed like a good choice, its does a lot that C doesn't do on its own, its now used in Profanity for a lot of the data structures (such as [singly](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html) and [doubly](http://developer.gnome.org/glib/2.32/glib-Doubly-Linked-Lists.html) linked lists) and also for reading and writing user preferences to a file using the [key-value file parser](http://developer.gnome.org/glib/2.32/glib-Key-value-file-parser.html).
 
 It's still more involved than using say the Java Collections Framework and still needs you to think about memory management, but its well written, well tested and very popular.  I recommend downloading the source and having a look at some of it.
 
@@ -171,9 +173,17 @@ Any source file wishing to use GLib will include the header file:
 #include <glib.h>
 ```
 
+Whenever you see something name `g_` it's likely to be from GLib.
+
+## Libnotify
+
+[libnotify](http://developer.gnome.org/libnotify/) is a small library (again by the GNU project) for sending desktop notification to the desktop notification server if one exists.  Profanity uses it to show pop ups in the system tray when incoming messages are received.
+
+It's all pretty much done by one function in [windows.c](https://github.com/boothj5/profanity/blob/master/windows.c) when a message is received. 
+
 ## head-unit
 
-[head-unit](https://github.com/boothj5/head-unit) is a very simple unit testing framework I wrote whilst learning C.  It's only required if you wish to run the unit tests on Profanity.
+[head-unit](https://github.com/boothj5/head-unit) is a very simple unit testing framework written whilst learning C.  It's only required to run the unit tests on Profanity, not at runtime.
 
 The instructions for installing it are on the projects [README](https://github.com/boothj5/head-unit/blob/master/README.md).  If you're on Ubuntu, the debian binary package download is the quickest option and will install a pre-built version in `/usr/lib` and `/usr/include`.
 
