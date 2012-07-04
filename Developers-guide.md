@@ -175,7 +175,7 @@ Any source file wishing to use GLib will include the header file:
 
 Whenever you see something named with the `g_` prefix, it's likely to be from GLib.
 
-## Libnotify
+## libnotify
 
 [libnotify](http://developer.gnome.org/libnotify/) is a small library (again by the GNU project) for sending desktop notifications to the desktop notification server if one exists.  Profanity uses it to show pop ups in the system tray when incoming messages are received.
 
