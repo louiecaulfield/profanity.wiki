@@ -22,6 +22,14 @@ You'll need a local Jabber server to test against. I'm using [Prosody](http://pr
 
 You'll also need a robust Jabber client so you can send messages back and forth to Profanity.  Most people use [Pidgin](http://www.pidgin.im/).
 
+## Install and IDE
+
+I use [Vim](http://www.vim.org/) but wouldn't recommend it to start learning C, a fully fledged IDE would probably be more useful.
+
+Eclipse has the [CDT plugin](http://www.eclipse.org/cdt/) for C development.  If you're used to developing Java with Eclipse, this is probably the best option as you don't have to go and learn a whole new IDE on top of everything else.
+
+The only other alternatives I tried were [Code::Blocks](http://www.codeblocks.org/) and [Geany](http://www.geany.org/) which might be worth a look.
+
 # Git
 
 Install Git for your distribution.
