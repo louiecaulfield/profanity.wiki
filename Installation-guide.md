@@ -15,8 +15,7 @@ sudo apt-get update
 Install the dependencies
 
 ```
-sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev libxml2-dev
- libglib2.0-dev libnotify-dev
+sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev libxml2-dev libglib2.0-dev libnotify-dev
 ```
 
 ## Clone the required github repositories
