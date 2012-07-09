@@ -19,7 +19,7 @@ sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev l
  libglib2.0-dev libnotify-dev
 ```
 
-## Create a projects directory and clone the libstrophe and profanity repositories.
+## Clone the required github repositories
 
 ```
 mkdir projects-git
