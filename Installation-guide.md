@@ -49,7 +49,7 @@ make
 sudo make install
 ```
 
-# Install Profanity
+## Install Profanity
 
 ```
 cd projects-git
@@ -57,4 +57,24 @@ cd profanity
 ./bootstrap.sh
 make
 sudo make install
+```
+
+## Run profanity
+
+Thats it, to run:
+
+```
+profanity
+```
+
+If you have problems connecting over VPNs or with old jabber servers, you can try:
+
+```
+profanity -notls
+```
+
+To find out the commands once started, run the following command:
+
+```
+/help
 ```
