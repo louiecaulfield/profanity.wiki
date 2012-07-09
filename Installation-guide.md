@@ -31,8 +31,7 @@ git clone git://github.com/boothj5/profanity.git
 ## Intall head-unit
 
 ```
-cd projects-git
-cd head-unit
+cd projects-git/head-unit
 make
 sudo make install
 ```
@@ -40,8 +39,7 @@ sudo make install
 ## Install libstrophe
 
 ```
-cd projects-git
-cd libstrophe
+cd projects-git/libstrophe
 ./bootstrap.sh
 ./configure
 make
@@ -51,8 +49,7 @@ sudo make install
 ## Install Profanity
 
 ```
-cd projects-git
-cd profanity
+cd projects-git/profanity
 ./bootstrap.sh
 ./configure
 make
