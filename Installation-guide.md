@@ -54,6 +54,7 @@ sudo make install
 cd projects-git
 cd profanity
 ./bootstrap.sh
+./configure
 make
 sudo make install
 ```
