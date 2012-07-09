@@ -72,7 +72,7 @@ If you have problems connecting over VPNs or with old jabber servers, you can tr
 profanity -notls
 ```
 
-To find out the commands once started, run the following command:
+For help on using it, type the following in Profanity:
 
 ```
 /help
