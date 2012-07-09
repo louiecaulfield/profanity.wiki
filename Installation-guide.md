@@ -15,7 +15,8 @@ sudo apt-get update
 Install the dependencies
 
 ```
-sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev
+sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev libxml2-dev
+ libglib2.0-dev libnotify-dev
 ```
 
 ## Create a projects directory and clone the libstrophe and profanity repositories.
@@ -28,11 +29,32 @@ git clone git://github.com/boothj5/head-unit.git
 git clone git://github.com/boothj5/profanity.git
 ```
 
-## Build head-unit and libstrophe
+## Intall head-unit
 
+```
 cd projects-git
 cd head-unit
 make
 sudo make install
+```
 
-cd ../libstrophe
+## Install libstrophe
+
+```
+cd projects-git
+cd libstrophe
+./bootstrap.sh
+./configure
+make
+sudo make install
+```
+
+# Install Profanity
+
+```
+cd projects-git
+cd profanity
+./bootstrap.sh
+make
+sudo make install
+```
