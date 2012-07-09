@@ -20,6 +20,8 @@ sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev l
 
 ## Clone the required github repositories
 
+In your home directory:
+
 ```
 mkdir projects-git
 cd projects-git
@@ -31,7 +33,7 @@ git clone git://github.com/boothj5/profanity.git
 ## Intall head-unit
 
 ```
-cd projects-git/head-unit
+cd ~/projects-git/head-unit
 make
 sudo make install
 ```
@@ -39,7 +41,7 @@ sudo make install
 ## Install libstrophe
 
 ```
-cd projects-git/libstrophe
+cd ~/projects-git/libstrophe
 ./bootstrap.sh
 ./configure
 make
@@ -49,7 +51,7 @@ sudo make install
 ## Install Profanity
 
 ```
-cd projects-git/profanity
+cd ~/projects-git/profanity
 ./bootstrap.sh
 ./configure
 make
