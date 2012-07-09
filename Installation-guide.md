@@ -30,7 +30,7 @@ git clone git://github.com/boothj5/head-unit.git
 git clone git://github.com/boothj5/profanity.git
 ```
 
-## Intall head-unit
+## Install head-unit
 
 ```
 cd ~/projects-git/head-unit
