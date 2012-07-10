@@ -10,25 +10,25 @@ All instructions are to be run in a terminal window.
 
 You can do the following to run all the steps automatically, if you'd rather do things step by step, you can follow the manual section below this one.
 
-## Install git
+### Install git
 
 ```
 sudo apt-get install git
 ```
 
-## Clone the Profanity git repository
+### Clone the Profanity git repository
 
 ```
 git clone git://github.com/boothj5/profanity.git
 ```
 
-## Go into the newly created repository
+### Go into the newly created repository
 
 ```
 cd profanity
 ```
 
-## Run the installer
+### Run the installer
 
 ```
 ./install-all.sh
