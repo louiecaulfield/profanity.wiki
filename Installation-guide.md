@@ -29,6 +29,8 @@ mkdir projects-git
 
 ## Install head-unit (optional)
 
+Head-unit is only required if you want to run the unit tests for Profanity.
+
 ```
 cd ~/projects-git
 git clone git://github.com/boothj5/head-unit.git
