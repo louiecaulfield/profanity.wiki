@@ -1,6 +1,6 @@
-This page describes how to install Profanity on a fresh install of Ubuntu 12.04, and should be similar for most versions.
+This page describes how to install Profanity on a fresh install of Ubuntu 12.04, and should be similar for most versions of Ubuntu.
 
-Different linux distributions will have slightly different ways of installing packages, but the instructions should be mostly the same.
+Different linux distributions will have slightly different ways of installing packages, but the instructions should be mostly the same. You just need to find out how to install packages, and what those packages are called on the distribution.
 
 All instructions are to be run in a terminal window.
 
