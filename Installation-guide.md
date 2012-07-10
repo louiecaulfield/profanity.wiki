@@ -20,22 +20,18 @@ Install the dependencies
 sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev libxml2-dev libglib2.0-dev libnotify-dev
 ```
 
-## Clone the required github repositories
-
-In your home directory:
+Make a directory in your home directory for your git repositories:
 
 ```
 mkdir projects-git
-cd projects-git
-git clone git://github.com/metajack/libstrophe.git
-git clone git://github.com/boothj5/head-unit.git
-git clone git://github.com/boothj5/profanity.git
 ```
 
 ## Install head-unit (optional)
 
 ```
-cd ~/projects-git/head-unit
+cd ~/projects-git
+git clone git://github.com/boothj5/head-unit.git
+cd head-unit
 make
 sudo make install
 ```
@@ -43,7 +39,9 @@ sudo make install
 ## Install libstrophe
 
 ```
-cd ~/projects-git/libstrophe
+cd ~/projects-git
+git clone git://github.com/metajack/libstrophe.git
+cd libstrophe
 ./bootstrap.sh
 ./configure
 make
@@ -53,7 +51,9 @@ sudo make install
 ## Install Profanity
 
 ```
-cd ~/projects-git/profanity
+cd ~/projects-git
+git clone git://github.com/boothj5/profanity.git
+cd profanity
 ./bootstrap.sh
 ./configure
 make
