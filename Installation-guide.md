@@ -69,6 +69,16 @@ You can ignore the following warnings when running ./bootstrap.sh:
 Can't exec "libtoolize": No such file or directory at /usr/bin/autoreconf line 196.
 Use of uninitialized value in pattern match (m//) at /usr/bin/autoreconf line 196.
 ```
+
+### Running unit tests (optional)
+
+If you installed head-unit and want to run the tests:
+
+```
+cd ~/projects-git/profanity
+make check
+```
+
 ## That's it!
 
 To run:
