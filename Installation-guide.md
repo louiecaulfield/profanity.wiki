@@ -64,9 +64,9 @@ You can ignore the following warnings when running ./bootstrap.sh:
 Can't exec "libtoolize": No such file or directory at /usr/bin/autoreconf line 196.
 Use of uninitialized value in pattern match (m//) at /usr/bin/autoreconf line 196.
 ```
-## Run profanity
+## That's it!
 
-Thats it, to run:
+To run:
 
 ```
 profanity
