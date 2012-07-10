@@ -23,6 +23,7 @@ sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev l
 Make a directory in your home directory for your git repositories:
 
 ```
+cd ~
 mkdir projects-git
 ```
 
