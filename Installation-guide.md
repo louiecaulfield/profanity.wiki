@@ -34,6 +34,26 @@ cd profanity
 ./install-all.sh
 ```
 
+### That's it!
+
+To run:
+
+```
+profanity
+```
+
+If you have problems connecting over VPNs or with old jabber servers, you can try:
+
+```
+profanity -notls
+```
+
+For help on using it, type the following in Profanity:
+
+```
+/help
+```
+
 # Manual install
 
 ## Install all dependencies
@@ -106,24 +126,4 @@ If you installed head-unit and want to run the tests:
 
 ```
 make check
-```
-
-## That's it!
-
-To run:
-
-```
-profanity
-```
-
-If you have problems connecting over VPNs or with old jabber servers, you can try:
-
-```
-profanity -notls
-```
-
-For help on using it, type the following in Profanity:
-
-```
-/help
 ```
