@@ -6,6 +6,36 @@ Until packages are available for the various distributions, this is the only way
 
 All instructions are to be run in a terminal window.
 
+# Scripted Install - The quick way
+
+You can do the following to run all the steps automatically, if you'd rather do things step by step, you can follow the manual section below this one.
+
+## Install git
+
+```
+sudo apt-get install git
+```
+
+## Clone the Profanity git repository
+
+```
+git clone git://github.com/boothj5/profanity.git
+```
+
+## Go into the newly created repository
+
+```
+cd profanity
+```
+
+## Run the installer
+
+```
+./install-all.sh
+```
+
+# Manual install
+
 ## Install all dependencies
 
 Make sure your repositories are up to date:
