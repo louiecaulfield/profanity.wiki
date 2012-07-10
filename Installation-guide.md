@@ -75,7 +75,6 @@ Use of uninitialized value in pattern match (m//) at /usr/bin/autoreconf line 19
 If you installed head-unit and want to run the tests:
 
 ```
-cd ~/projects-git/profanity
 make check
 ```
 
