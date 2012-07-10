@@ -2,6 +2,8 @@ This page describes how to install Profanity on a fresh install of Ubuntu 12.04,
 
 Different linux distributions will have slightly different ways of installing packages, but the instructions should be mostly the same. You just need to find out how to install packages, and what those packages are called on the distribution.
 
+Until packages are available for the various distributions, this is the only way of installing profanity.  Most of the dependencies can be installed using a package manager, but head-unit (optional, for running unit tests), libstrophe and profanity itself must be built from source.
+
 All instructions are to be run in a terminal window.
 
 ## Install all dependencies
