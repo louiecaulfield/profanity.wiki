@@ -86,16 +86,19 @@ For help on using it, type the following in Profanity:
 
 ## Install all dependencies
 
-Make sure your repositories are up to date:
-
-```
-sudo apt-get update
-```
-
 Install the dependencies
+
+### Ubuntu
 
 ```
 sudo apt-get install git g++ autoconf libssl-dev libexpat1-dev libncurses5-dev libxml2-dev libglib2.0-dev libnotify-dev
+```
+
+### Fedora
+
+```
+ARCH=`arch`
+sudo yum -y install gcc gcc-c++ autoconf automake openssl-devel.$ARCH expat-devel.$ARCH ncurses-devel.$ARCH libxml2-devel.$ARCH glib2-devel.$ARCH libnotify-devel.$ARCH
 ```
 
 Make a directory in your home directory for your git repositories:
