@@ -1,6 +1,4 @@
-This page describes how to install Profanity on a fresh install of Ubuntu 12.04, and should be similar for most versions of Ubuntu.
-
-Different linux distributions will have slightly different ways of installing packages, but the instructions should be mostly the same. You just need to find out how to install packages, and what those packages are called on the distribution.
+This page describes how to install Profanity on a fresh install of Ubuntu 12.04 and Fedora 16.
 
 Until packages are available for the various distributions, this is the only way of installing profanity.  Most of the dependencies can be installed using a package manager, but head-unit (optional, for running unit tests), libstrophe and profanity itself must be built from source.
 
@@ -10,31 +8,61 @@ All instructions are to be run in a terminal window.
 
 You can do the following to run all the steps automatically, if you'd rather do things step by step, you can follow the manual section below this one.
 
-### Install git
+## Install git
+
+### Ubuntu
 
 ```
 sudo apt-get install git
 ```
 
-### Clone the Profanity git repository
+### Fedora
+
+If your user doesn't have Sudoer rights, add them to the list.
+
+```
+su
+<enter password>
+visudo
+```
+
+Find the line:
+
+```
+root ALL=(ALL) ALL
+```
+
+And add your user under it:
+
+```
+<username> ALL=(ALL) ALL
+```
+
+You can then install git:
+
+```
+sudo yum install git
+```
+
+## Clone the Profanity git repository
 
 ```
 git clone git://github.com/boothj5/profanity.git
 ```
 
-### Go into the newly created repository
+## Go into the newly created repository
 
 ```
 cd profanity
 ```
 
-### Run the installer
+## Run the installer
 
 ```
 ./install-all.sh
 ```
 
-### That's it!
+## That's it!
 
 To run:
 
@@ -45,7 +73,7 @@ profanity
 If you have problems connecting over VPNs or with old jabber servers, you can try:
 
 ```
-profanity -notls
+profanity --disable-tls
 ```
 
 For help on using it, type the following in Profanity:
