@@ -4,6 +4,7 @@ To install:
 
 * [[Installation Guide]]
 
-For an overview of the code:
+If you're interested in development:
 
 * [[Developers Guide Getting Started]]
+* [[Developers Guide Coding Standards]]
