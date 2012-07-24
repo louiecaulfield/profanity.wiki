@@ -14,3 +14,20 @@ C source files and header files are all lower case with underscores where spaces
 
 ### Source file layout
 
+C source files `*.c` should follow the following layout:
+
+```
+File name and license information
+
+System includes
+
+Library includes
+
+Profanity includes
+
+Static variables
+
+Static function prototypes
+
+Functions
+```
