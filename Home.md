@@ -2,8 +2,8 @@ Welcome to the profanity wiki!
 
 To install:
 
-* [[Installation guide]]
+* [[Installation Guide]]
 
 For an overview of the code:
 
-* [[Developers guide]]
+* [[Developers Guide Getting Started]]
