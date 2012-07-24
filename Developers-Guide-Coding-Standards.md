@@ -1,10 +1,10 @@
-### Directory Structure
+## Directory Structure
 
 All source files go in `src`, all tests go in `tests`.
 
 Both of these directories are flat, there is no further hierarchy.
 
-### File names
+## File names
 
 C source files and header files are all lower case with underscores where spaces would help readability:
 
@@ -12,7 +12,7 @@ C source files and header files are all lower case with underscores where spaces
 
 `chat_log.h`
 
-### Source file layout
+## Source file layout
 
 C source files `*.c` should follow the following layout:
 
@@ -30,4 +30,35 @@ Static variables
 Static function prototypes
 
 Functions
+
+Static functions
 ```
+
+### File name and license information
+
+Example:
+
+```c
+/* 
+ * chat_log.c
+ *
+ * Copyright (C) 2012 James Booth <boothj5@gmail.com>
+ * 
+ * This file is part of Profanity.
+ *
+ * Profanity is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Profanity is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Profanity.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ */
+```
+
