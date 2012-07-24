@@ -64,7 +64,7 @@ Example:
 
 ### Includes
 
-Includes start system libraries, followed by a space, followed by third party libraries, followed by a space, followed by profanity includes:
+Includes start with system libraries, followed by a space, followed by third party libraries, followed by a space, followed by profanity includes:
 
 ```c
 #include <stdio.h>
