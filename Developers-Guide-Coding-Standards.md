@@ -17,7 +17,7 @@ C source files and header files are all lower case with underscores where spaces
 C source files `*.c` should follow the following layout:
 
 ```
-File name and license information
+Filename and license information
 
 System includes
 
@@ -34,7 +34,7 @@ Functions
 Static functions
 ```
 
-### File name and license information
+### Filename and license information
 
 Example:
 
@@ -62,3 +62,17 @@ Example:
  */
 ```
 
+### Includes
+
+Includes start system libraries, followed by a space, followed by third party libraries, followed by a space, followed by profanity includes:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+#include <glib.h>
+
+#include "chat_log.h"
+#include "common.h"
+#include "util.h"
+```
