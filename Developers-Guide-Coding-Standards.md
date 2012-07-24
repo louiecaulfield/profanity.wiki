@@ -76,3 +76,20 @@ Includes start with system libraries, followed by a space, followed by third par
 #include "common.h"
 #include "util.h"
 ```
+
+### Static variables
+
+Example:
+
+```c
+static GHashTable *logs;
+static GTimeZone *tz;
+```
+
+### Static function prototypes
+
+Static functions are always prefixed with an underscore by convention.  Function prototypes always include parameter names (key, value, user_data) as well as types:
+
+```c
+static void _close_file(gpointer key, gpointer value, gpointer user_data);
+```
