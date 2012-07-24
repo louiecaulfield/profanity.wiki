@@ -121,6 +121,7 @@ find_login(char *prefix)
 {
     return p_autocomplete_complete(ac, prefix);
 }
+```
 
 ### Static Functions
 
