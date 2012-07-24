@@ -88,8 +88,48 @@ static GTimeZone *tz;
 
 ### Static function prototypes
 
-Static functions are always prefixed with an underscore by convention.  Function prototypes always include parameter names (key, value, user_data) as well as types:
+Static functions are always prefixed with an underscore by convention.  Function prototypes always include parameter names (key, value, user_data) as well as types.
+
+Return types are on the same line as the function name:
 
 ```c
 static void _close_file(gpointer key, gpointer value, gpointer user_data);
 ```
+
+### Functions
+
+The return type is on a separate line to the function name, long function parameter lists are split across lines, with four spaces at the beginning of the next line.
+
+The opening brace is on a new line.
+
+There is one line of white space between function definitions.
+
+```c
+gboolean
+contact_list_add(const char * const name, const char * const show,
+    const char * const status)
+{
+    return p_autocomplete_add(ac, p_contact_new(name, show, status));
+}
+```
+
+### Static Functions
+
+Rules are the same as for normal functions, with the addition that names start with an underscore:
+
+```c
+static NCURSES_COLOR_T
+_lookup_colour(const char * const colour)
+{
+    int i;
+    for (i = 0; i < num_colours; i++) {
+        if (strcmp(colours[i].str, colour) == 0) {
+            return colours[i].colour;
+        }
+    }
+
+    return -99;
+}
+```
+
+
