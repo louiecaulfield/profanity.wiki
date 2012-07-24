@@ -113,6 +113,15 @@ contact_list_add(const char * const name, const char * const show,
 }
 ```
 
+When the return type is a pointer, the `*` is on the same line as the return type, not the function name:
+
+```c
+char *
+find_login(char *prefix)
+{
+    return p_autocomplete_complete(ac, prefix);
+}
+
 ### Static Functions
 
 Rules are the same as for normal functions, with the addition that names start with an underscore:
