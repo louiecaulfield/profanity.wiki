@@ -204,3 +204,26 @@ The code that uses it can be found in [tinyurl.c](https://github.com/boothj5/pro
 The instructions for installing it are on the projects [README](https://github.com/boothj5/head-unit/blob/master/README.md).  If you're on Ubuntu, the debian binary package download is the quickest option and will install a pre-built version in `/usr/lib` and `/usr/include`.
 
 If you build and install manually, you'll need `lib` and `include` directories in your home directory as that's where it currently puts the binary and header files.
+
+# The build system
+
+Originally a [makefile](http://www.gnu.org/software/make/manual/make.html) was written and maintained manually.
+
+The GNU Make tool serves a similar purpose to Apache Ant if you are familiar with it.  It allows you to build your program by specifying targets and what to do when those targets are invoked, for example:
+
+```
+make clean
+```
+
+Would clean the projects compiled files etc, defined something like:
+
+```
+.PHONY: clean
+clean:
+    rm -f *.o
+    rm -f *.a
+```
+
+Make targets differ from Ant targets in that their name is supposed to represent the name of a file that they result in after they have been executed.  When the target is really just a list of things to do, rather than the steps to create a file with the same name as the target, the ```.PHONY:``` prefix is used as in the example above.
+
+The [head-unit makefile](https://github.com/boothj5/head-unit/blob/master/Makefile) is a simple example.
