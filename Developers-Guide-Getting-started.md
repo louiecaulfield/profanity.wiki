@@ -234,7 +234,7 @@ The [head-unit makefile](https://github.com/boothj5/head-unit/blob/master/Makefi
 
 To allow profanity to be compiled on a wide variety of operating systems and environments the manual makefile would become huge, since checks for systems libraries, versions, compilers etc would all have to be scripted within it.
 
-Fortunately the GNU project long ago started the [Autotools project](http://en.wikipedia.org/wiki/GNU_build_system).  It basically does all the hard work to make sure your system has what it needs to compile on a wide variety of systems, and generates lots of standard makefile targets.
+Fortunately the GNU project long ago started the [Autotools project](http://en.wikipedia.org/wiki/GNU_build_system).  It basically does all the hard work to make sure your environment has what is needed compile your software on a wide variety of systems, and generates lots of standard makefile targets.
 
 The tools we use on Profanity are [autoconf](http://www.gnu.org/software/autoconf/) and [automake](http://www.gnu.org/software/automake/).
 
