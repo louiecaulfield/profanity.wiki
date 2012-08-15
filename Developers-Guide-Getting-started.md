@@ -207,6 +207,8 @@ If you build and install manually, you'll need `lib` and `include` directories i
 
 # The build system
 
+## GNU Make
+
 Originally a [makefile](http://www.gnu.org/software/make/manual/make.html) was written and maintained manually.
 
 The GNU Make tool serves a similar purpose to Apache Ant if you are familiar with it.  It allows you to build your program by specifying targets and what to do when those targets are invoked, for example:
@@ -227,3 +229,33 @@ clean:
 Make targets differ from Ant targets in that their name is supposed to represent the name of a file that they result in after they have been executed.  When the target is really just a list of things to do, rather than the steps to create a file with the same name as the target, the ```.PHONY:``` prefix is used as in the example above.
 
 The [head-unit makefile](https://github.com/boothj5/head-unit/blob/master/Makefile) is a simple example.
+
+## GNU Autotools
+
+To allow profanity to be compiled on a wide variety of operating systems and environments the manual makefile would become huge, since checks for systems libraries, versions, compilers etc would all have to be scripted within it.
+
+Fortunately the GNU project long ago started the [Autotools project](http://en.wikipedia.org/wiki/GNU_build_system).  It basically does all the hard work to make sure your system has what it needs to compile on a wide variety of systems, and generates lots of standard makefile targets.
+
+The tools we use on Profanity are [autoconf](http://www.gnu.org/software/autoconf/) and [automake](http://www.gnu.org/software/automake/).
+
+The autotools are pretty complex and quite hard to learn. In a nutshell, autoconf checks everything that is required to build your software is present, and can generate header files that you can include in your programs.  Automake integrates with autoconf, and will generate a makefile for you.
+
+You need two input files when using both autoconf and automake, here they are for Profanity:
+
+* [configure.ac](https://github.com/boothj5/profanity/blob/master/configure.ac)
+* [Makefile.am](https://github.com/boothj5/profanity/blob/master/Makefile.am)
+
+The output will be a ```configure``` script (to configure the software) and a ```Makefile``` (to build and install it).
+
+Which is why we run:
+
+```
+./configure
+make
+make install
+```
+
+To build and install Profanity.
+
+The documentation is a bit unwieldy, but once you get the general gist of it, I found [this video tutorial](http://www.youtube.com/watch?v=4q_inV9M_us&feature=relmfu) very helpful.
+
