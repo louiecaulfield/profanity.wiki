@@ -6,9 +6,9 @@ I haven't gone into detail where the instructions for something can be found els
 
 Profanity should in theory work on [Cygwin](http://www.cygwin.com/) on Windows, in practice I doubt it will happen.  It should also in theory work on a Mac, but I don't have one, so any help there would be welcome.
 
-So the easiest place to start is on Linux. My distribution of choice is [Arch](http://www.archlinux.org/) but it will work fine on any.  The easiest to get up and running with is [Ubuntu](http://www.ubuntu.com/).
+The easiest place to start is on Linux. My distribution of choice is [Arch](http://www.archlinux.org/) but it will work fine on any.  The easiest to get up and running with is [Ubuntu](http://www.ubuntu.com/).
 
-As a side note, try out [Awesome](http://awesome.naquadah.org/), if you want to get into the world of [tiling window managers](http://awesome.naquadah.org/images/6mon.medium.png), but that's completely optional.  Ubuntu comes with [GNOME](http://www.gnome.org/gnome-3/) which will be familiar to Windows users.
+As a side note, try out [Awesome](http://awesome.naquadah.org/), if you want to get into the world of [tiling window managers](http://awesome.naquadah.org/images/6mon.medium.png), but that's completely optional.  Ubuntu comes with [GNOME](http://www.gnome.org/gnome-3/) which will be familiarish to Windows users.
 
 If you don't have a spare machine, you can get [VirtualBox](https://www.virtualbox.org/) and install Linux in a virtual machine.  Virtual box is easy to set up and use.
 
@@ -22,11 +22,11 @@ You'll need a local Jabber server to test against. I'm using [Prosody](http://pr
 
 You'll also need a robust Jabber client so you can send messages back and forth to Profanity.  Most people use [Pidgin](http://www.pidgin.im/).
 
-## Install and IDE
+## Install an IDE
 
 I use [Vim](http://www.vim.org/) but wouldn't recommend it to start learning C, a fully fledged IDE would probably be more useful.
 
-Eclipse has the [CDT plugin](http://www.eclipse.org/cdt/) for C development.  If you're used to developing Java with Eclipse, this is probably the best option as you don't have to go and learn a whole new IDE on top of everything else.
+Eclipse has the [CDT plugin](http://www.eclipse.org/cdt/) for C development.  If you're used to developing Java with Eclipse, this is probably the best option as you don't have to go and learn a whole new IDE on top of everything else, and code navigation is simple.
 
 The only other alternatives I tried were [Code::Blocks](http://www.codeblocks.org/) and [Geany](http://www.geany.org/) which might be worth a look.
 
@@ -66,6 +66,8 @@ For more info have a look at the [Linux documentation](http://tldp.org/HOWTO/Pro
 
 When installing libraries, most distributions have two packages, a binary package (usually named `libsomething`) which installs only the object files and a development package (usually named `libsomething-dev`) which also installs the header files.
 
+Arch linux doesn't separate the two.
+
 ## ncurses
 
 [NCurses](http://www.gnu.org/software/ncurses/) is used for interacting with the terminal window, it basically supplies functions to print to the terminal, get input, create windows (areas in the UI) and move the cursor around.
@@ -88,7 +90,7 @@ Any source file wishing to use NCurses will include the header file:
 #include <ncurses.h>
 ```
 
-The difference between using angle brackets or quotes around the header filename, is to do with where the compiler (actually the preprocessor) will look.  Angle brackets will look on the preprocessor's path (and probably end up in `/usr/include/`), quotes means a path name relative to the source file itself.
+The difference between using angle brackets or quotes around the header filename is to do with where the compiler (actually the [preprocessor](http://gcc.gnu.org/onlinedocs/cpp/Overview.html#Overview)) will look.  Angle brackets will look on the preprocessor's path (and probably end up in `/usr/include/`), quotes means a path name relative to the source file itself.
 
 ## libstrophe
 
@@ -151,7 +153,7 @@ After a while it became obvious that those data structures should be made generi
 
 [GLib](http://developer.gnome.org/glib/) seemed like a good choice, its does a lot that C doesn't do on its own, its now used in Profanity for a lot of the data structures (such as [singly](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html) and [doubly](http://developer.gnome.org/glib/2.32/glib-Doubly-Linked-Lists.html) linked lists) and also for reading and writing user preferences to a file using the [key-value file parser](http://developer.gnome.org/glib/2.32/glib-Key-value-file-parser.html).
 
-It's still more involved than using say the Java Collections Framework and still needs you to think about memory management, but its well written, well tested and very popular.  I recommend downloading the source and having a look at some of it.
+It's still more involved than using something like the Java Collections Framework and still needs you to think about memory management, but its well written, well tested and very popular.  I recommend downloading the source and having a look at some of it if you want to learn how to write good C code.
 
 GLib is now used all over Profanity, for example, the [prof_autocomplete.c](https://github.com/boothj5/profanity/blob/master/prof_autocomplete.c) module is a generic text autocompleter that stores entries in a linked list and allows you to tab through them after typing the first few letters of one or more entries.  This autocompleter is used for autocompleting commands, recipient names, and login details using the tab key so you don't have to type everything.  The basic data structure uses [GSList](http://developer.gnome.org/glib/2.32/glib-Singly-Linked-Lists.html):
 
@@ -188,6 +190,12 @@ Whenever you see something named with the `g_` prefix, it's likely to be from GL
 [libnotify](http://developer.gnome.org/libnotify/) is a small library (again by the GNU project) for sending desktop notifications to the desktop notification server if one exists.  Profanity uses it to show pop ups in the system tray when incoming messages are received.
 
 It's all pretty much done by one function in [windows.c](https://github.com/boothj5/profanity/blob/master/windows.c) when a message is received. 
+
+## libcurl
+
+[libcurl](http://curl.haxx.se/libcurl/) is used to make requests to the [tinyurl] API(http://scripting.com/stories/2007/06/27/tinyurlHasAnApi.html), for the `/tiny` command in Profanity.
+
+The code that uses it can be found in [tinyurl.c](https://github.com/boothj5/profanity/blob/master/src/tinyurl.c), which is called from the `/tiny` command in [command.c](https://github.com/boothj5/profanity/blob/master/src/command.c) (search for the `_cmd_tiny` function).
 
 ## head-unit
 
