@@ -193,7 +193,7 @@ It's all pretty much done by one function in [windows.c](https://github.com/boot
 
 ## libcurl
 
-[libcurl](http://curl.haxx.se/libcurl/) is used to make requests to the [tinyurl] API(http://scripting.com/stories/2007/06/27/tinyurlHasAnApi.html), for the `/tiny` command in Profanity.
+[libcurl](http://curl.haxx.se/libcurl/) is used to make requests to the [tinyurl API](http://scripting.com/stories/2007/06/27/tinyurlHasAnApi.html), for the `/tiny` command in Profanity.
 
 The code that uses it can be found in [tinyurl.c](https://github.com/boothj5/profanity/blob/master/src/tinyurl.c), which is called from the `/tiny` command in [command.c](https://github.com/boothj5/profanity/blob/master/src/command.c) (search for the `_cmd_tiny` function).
 
