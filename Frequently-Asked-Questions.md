@@ -1,6 +1,12 @@
 ### Q: Why another console based Jabber client?
 
-A: I wanted something with a similar look and feel to Irssi, but for simple use directly with Jabber.  It was also a learning exercise in building something with C on Linux.
+A: I wanted something with a similar minimalist look and feel to Irssi, but for simple use directly with Jabber.  It was also partly a learning exercise in building something with C on Linux.
+
+### Q: What alternatives are there?
+
+A: There are quite a few terminal based chat clients:
+
+* [Freetalk](http://www.gnu.org/software/freetalk/)
 
 ### Q: Will Profanity run on Windows/MAC?
 
