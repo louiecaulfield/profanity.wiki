@@ -51,11 +51,10 @@ A: All Profanity files can be found in ~/.profanity
 
 A: If you have a github account, you can log an issue on the [issue tracker](https://github.com/boothj5/profanity/issues?direction=desc&page=1&sort=created&state=open).  Otherwise you can email me at: boothj5web@gmail.com.
 
-
 ### Q: I want to contribute, what should I do?
 
-Contributors are very welcome.  You can fork my repository on Github and submit a pull request, or email me a patch at: boothj5web@gmail.com.
+A: Contributors are very welcome.  You can fork my repository on Github and submit a pull request, or email me a patch at: boothj5web@gmail.com.
 
 ### Q: I'm a beginner at C/Linux development, can I still contribute?
 
-Beginners are also very welcome, there is some basic info on this wiki, and I'm happy to help out.
+A: Beginners are also very welcome, there is some basic info on this wiki, and I'm happy to help out.
