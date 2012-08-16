@@ -10,7 +10,7 @@ A: In principle it should run in Cygwin on Windows, and should run on a Mac.  In
 
 A: I've done minimal testing and it works fine.  It should have no problems as GTalk uses XMPP.
 
-### Q: How do I install it?
+### Q: How do I install Profanity?
 
 A: See the [[Installation Guide]].  You can get the source and run a simple install script, or go through the steps manually.
 
