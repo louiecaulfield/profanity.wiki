@@ -29,3 +29,8 @@ A: Currently not, but this will probably be implemented in a future release.
 ### Q: Can I use Profanity with MSN/Yahoo/AIM etc?
 
 A: Currently not, only the XMPP chat protocol is supported.
+
+### Q: Where does Profanity store its configuration/logs?
+
+A: All Profanity files can be found in ~/.profanity
+
