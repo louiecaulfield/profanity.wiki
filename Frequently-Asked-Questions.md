@@ -7,6 +7,9 @@ A: I wanted something with a similar minimalist look and feel to Irssi, but for 
 A: There are quite a few terminal based chat clients:
 
 * [Freetalk](http://www.gnu.org/software/freetalk/)
+* [Irssi](http://www.irssi.org/)
+* [CenterIM](http://www.centerim.org/index.php/Main_Page)
+* [Mcabber](http://mcabber.com/)
 
 ### Q: Will Profanity run on Windows/MAC?
 
