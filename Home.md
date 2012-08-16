@@ -1,8 +1,9 @@
 Welcome to the profanity wiki!
 
-To install:
+User help:
 
 * [[Installation Guide]]
+* [[Frequently Asked Questions]]
 
 If you're interested in development:
 
