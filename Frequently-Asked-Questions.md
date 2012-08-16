@@ -12,12 +12,12 @@ A: I've done minimal testing and it works fine.  It should have no problems as G
 
 ### Q: How do I install it?
 
-See the [[Installation Guide]].  You can get the source and run a simple install script, or go through the steps manually.
+A: See the [[Installation Guide]].  You can get the source and run a simple install script, or go through the steps manually.
 
 ### Q: Why does the F1 key open terminal help rather than going back to the main console window?
 
-Some terminal have a key binding for F1 to open help.  You'll need to change the terminal setting and rebind the F1 key.
+A: Some terminal have a key binding for F1 to open help.  You'll need to change the terminal setting and rebind the F1 key.
 
 ### Q: Can it notify me when people are typing a message to me?
 
-Yes, since version 0.1.7.  See the `/typing` command.
+A: Yes, since version 0.1.7.  See the `/typing` command.
