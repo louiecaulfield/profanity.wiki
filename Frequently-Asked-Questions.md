@@ -18,6 +18,14 @@ A: See the [[Installation Guide]].  You can get the source and run a simple inst
 
 A: Some terminal have a key binding for F1 to open help.  You'll need to change the terminal setting and rebind the F1 key.
 
-### Q: Can it notify me when people are typing a message to me?
+### Q: Can Profanity notify me when people are typing a message to me?
 
 A: Yes, since version 0.1.7.  See the `/typing` command.
+
+### Q: Can I connect to more than one account at a time?
+
+A: Currently not, but this will probably be implemented in a future release.
+
+### Q: Can I use Profanity with MSN/Yahoo/AIM etc?
+
+A: Currently not, only the XMPP chat protocol is supported.
