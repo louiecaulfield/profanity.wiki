@@ -1,6 +1,6 @@
 ### Q: Why another console based Jabber client?
 
-A: I wanted something with a similar look and feel to Irssi, but for simple use directly with Jabber.  It was also a learning exercise in building something relatively complicated in C.
+A: I wanted something with a similar look and feel to Irssi, but for simple use directly with Jabber.  It was also a learning exercise in building something with C on Linux.
 
 ### Q: Will Profanity run on Windows/MAC?
 
