@@ -4,7 +4,7 @@ A: I wanted something with a similar minimalist look and feel to Irssi, but for 
 
 ### Q: What alternatives are there?
 
-A: There are quite a few terminal based chat clients:
+A: There are quite a few terminal based chat clients, here's a few I've tried:
 
 * [Freetalk](http://www.gnu.org/software/freetalk/)
 * [Irssi](http://www.irssi.org/)
