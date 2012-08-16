@@ -31,6 +31,10 @@ A: Some terminal have a key binding for F1 to open help.  You'll need to change 
 
 A: Yes, since version 0.1.7.  See the `/typing` command.
 
+### Q: Does Profanity send typing notifications when I am composing a message to someone?
+
+A: Currently not, this will probably be in a future release as a user preference.
+
 ### Q: Can I connect to more than one account at a time?
 
 A: Currently not, but this will probably be implemented in a future release.
