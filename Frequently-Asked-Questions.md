@@ -1,0 +1,23 @@
+### Q: Why another console based Jabber client?
+
+A: I wanted something with a similar look and feel to Irssi, but for simple use directly with Jabber.  It was also a learning exercise in building something relatively complicated in C.
+
+### Q: Will Profanity run on Windows/MAC?
+
+A: In principle it should run in Cygwin on Windows, and should run on a Mac.  In practice, I've not yet tried.
+
+### Q: Will Profanity work with Google Talk?
+
+A: I've done minimal testing and it works fine.  It should have no problems as GTalk uses XMPP.
+
+### Q: How do I install it?
+
+See the [[Installation Guide]].  You can get the source and run a simple install script, or go through the steps manually.
+
+### Q: Why does the F1 key open terminal help rather than going back to the main console window?
+
+Some terminal have a key binding for F1 to open help.  You'll need to change the terminal setting and rebind the F1 key.
+
+### Q: Can it notify me when people are typing a message to me?
+
+Yes, since version 0.1.7.  See the `/typing` command.
