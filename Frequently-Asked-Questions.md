@@ -43,3 +43,6 @@ A: Currently not, only the XMPP chat protocol is supported.
 
 A: All Profanity files can be found in ~/.profanity
 
+### Q: I've found a bug, can I log it somewhere?
+
+A: If you have a github account, you can log an issue on the [issue tracker](https://github.com/boothj5/profanity/issues?direction=desc&page=1&sort=created&state=open).  Otherwise you can email me at: boothj5web@gmail.com.
