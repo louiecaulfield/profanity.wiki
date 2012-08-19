@@ -4,6 +4,7 @@ User help:
 
 * [[Installation Guide]]
 * [[Upgrading]]
+* [[Using Profanity]]
 * [[Frequently Asked Questions]]
 
 If you're interested in development:
