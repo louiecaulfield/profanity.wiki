@@ -6,7 +6,7 @@ cd profanity
 git pull origin master
 ```
 
-And run the upgrade script, this will clean, run configure and make:
+And run the upgrade script, this will clean, run configure, make and install:
 
 ```
 ./upgrade.sh
