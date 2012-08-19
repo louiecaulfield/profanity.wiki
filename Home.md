@@ -3,6 +3,7 @@ Welcome to the profanity wiki!
 User help:
 
 * [[Installation Guide]]
+* [[Upgrading]]
 * [[Frequently Asked Questions]]
 
 If you're interested in development:
