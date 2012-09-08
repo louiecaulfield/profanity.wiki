@@ -11,9 +11,9 @@ A: There are quite a few terminal based chat clients, here's a few I've tried:
 * [CenterIM](http://www.centerim.org/index.php/Main_Page)
 * [Mcabber](http://mcabber.com/)
 
-### Q: Will Profanity run on Windows
+### Q: Will Profanity run on Windows?
 
-A: Profanity will run on Windows using Cygwin.  See the [[Windows Installation Guide]].
+A: Yes, Profanity will run on Windows using Cygwin.  See the [[Windows Installation Guide]].
 
 ### Q: Will Profanity run on MAC?
 
@@ -25,7 +25,7 @@ A: I've done minimal testing and it works fine.  It should have no problems as G
 
 ### Q: How do I install Profanity?
 
-A: See the [[Installation Guide]].  You can get the source and run a simple install script, or go through the steps manually.
+A: See the [Installation guides](https://github.com/boothj5/profanity/wiki) on the homepage of this wiki.
 
 ### Q: Why does the F1 key open terminal help rather than going back to the main console window?
 
