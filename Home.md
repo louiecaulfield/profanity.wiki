@@ -2,7 +2,8 @@ Welcome to the profanity wiki!
 
 User help:
 
-* [[Installation Guide]]
+* [[Linux Installation Guide]]
+* [[Windows Installation Guide]]
 * [[Upgrading]]
 * [[Using Profanity]]
 * [[Frequently Asked Questions]]
