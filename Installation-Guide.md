@@ -86,7 +86,7 @@ If you don't already have it, install Cygwin by downloading and running:
 
 http://cygwin.com/setup.exe
 
-You will need both `git`, `wget` and `unzip` to install profanity which are not by default installed with Cygwin.  When running setup.exe (or running it again to install these packages) you can search for them and add them to the install when you are asked to select packages.
+You will need `git`, `wget` and `unzip` to install profanity which are not by default installed with Cygwin.  When running setup.exe (or running it again to install these packages) you can search for them and add them to the install when you are asked to select packages.
 
 Download the latest source zip from the [downloads page](https://github.com/boothj5/profanity/downloads).
 
