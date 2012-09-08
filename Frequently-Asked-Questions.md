@@ -11,9 +11,13 @@ A: There are quite a few terminal based chat clients, here's a few I've tried:
 * [CenterIM](http://www.centerim.org/index.php/Main_Page)
 * [Mcabber](http://mcabber.com/)
 
-### Q: Will Profanity run on Windows/MAC?
+### Q: Will Profanity run on Windows
 
-A: In principle it should run in Cygwin on Windows, and should run on a Mac.  In practice, I've not yet tried.
+A: Profanity will run on Windows using Cygwin.  See the [[Windows Installation Guide]].
+
+### Q: Will Profanity run on MAC?
+
+A: In principle it should run on a Mac.  In practice, I've not yet tried.
 
 ### Q: Will Profanity work with Google Talk?
 
