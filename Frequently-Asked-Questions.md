@@ -11,6 +11,10 @@ A: There are quite a few terminal based chat clients, here's a few I've tried:
 * [CenterIM](http://www.centerim.org/index.php/Main_Page)
 * [Mcabber](http://mcabber.com/)
 
+### Q: Will Profanity run on Linux?
+
+A: Yes, Profanity was developed for Linux.  See the [[Linux Installation Guide]].
+
 ### Q: Will Profanity run on Windows?
 
 A: Yes, Profanity will run on Windows using Cygwin.  See the [[Windows Installation Guide]].
@@ -46,6 +50,10 @@ A: Currently not, but this will probably be implemented in a future release.
 ### Q: Can I use Profanity with MSN/Yahoo/AIM etc?
 
 A: Currently not, only the XMPP chat protocol is supported.
+
+### Q: Can I use Profanity in chat rooms (Multi User Chat)?
+
+A: Currently not, this is planned for the next release 0.1.9.
 
 ### Q: Where does Profanity store its configuration/logs?
 
