@@ -53,7 +53,7 @@ A: Currently not, only the XMPP chat protocol is supported.
 
 ### Q: Can I use Profanity in chat rooms (Multi User Chat)?
 
-A: Currently not, this is planned for the next release 0.1.9.
+A: Currently not, planned for a future release.
 
 ### Q: Where does Profanity store its configuration/logs?
 
