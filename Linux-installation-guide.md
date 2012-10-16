@@ -1,4 +1,4 @@
-This page describes how to install Profanity using the supplied install script and will work for Ubuntu or Fedora.
+This page describes how to install Profanity using the supplied install script and will work for Ubuntu or Fedora.  There are also instructions for installing on Gentoo using the "stuff" overlay.
 
 To install on Mac OSX or other Linux distributions, the install script should be a good guide, until they are incorporated.
 
@@ -72,6 +72,23 @@ Run the installer:
 
 ```
 ./install-all.sh
+```
+
+That's it, to run:
+
+```
+profanity
+```
+
+## Gentoo
+
+To install profanity from source on Gentoo, run the following:
+
+```
+layman -a stuff
+echo "=net-im/profanity-9999 **" >> /etc/portage/package.keywords
+echo "=dev-libs/libstrophe-9999 **" >> /etc/portage/package.keywords
+emerge =profanity-9999
 ```
 
 That's it, to run:
