@@ -1,4 +1,8 @@
-This page describes how to install Profanity using the supplied install script and will work for Ubuntu or Fedora.  There are also instructions for installing on Gentoo using the "stuff" overlay.
+This page describes how to install Profanity on various Linux distributions.  
+
+The supplied install script will work for Ubuntu or Fedora until packages are built for those distributions.  
+
+There are also instructions for installing on Gentoo using the "stuff" overlay, and an Arch PKGBUILD available from the Arch User Repository.
 
 To install on Mac OSX or other Linux distributions, the install script should be a good guide, until they are incorporated.
 
@@ -23,12 +27,6 @@ Run the installer:
 
 ```
 ./install-all.sh
-```
-
-That's it, to run:
-
-```
-profanity
 ```
 
 ## Fedora
@@ -74,12 +72,6 @@ Run the installer:
 ./install-all.sh
 ```
 
-That's it, to run:
-
-```
-profanity
-```
-
 ## Gentoo
 
 To install the latest development version from source on Gentoo, run the following:
@@ -110,8 +102,13 @@ emerge profanity
 emerge =profanity-0.1.8  # to specify a particular version
 ```
 
-That's it, to run:
+## Arch
 
-```
-profanity
-```
+Profanity is available in the AUR:
+
+http://aur.archlinux.org/packages.php?ID=63780
+
+Instructions for installing from the AUR are at:
+
+https://wiki.archlinux.org/index.php/AUR_User_Guidelines#Installing_packages
+
