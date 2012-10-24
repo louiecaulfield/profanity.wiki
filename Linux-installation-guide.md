@@ -80,7 +80,20 @@ To install the latest development version from source on Gentoo, run the followi
 layman -a stuff
 echo "=net-im/profanity-9999 **" >> /etc/portage/package.keywords
 echo "=dev-libs/libstrophe-9999 **" >> /etc/portage/package.keywords
-emerge =profanity-9999
+```
+
+Profanity must be linked with the same XML parser library used with Libstrophe.
+
+To link with libxml2 use the following:
+
+```
+USE="xml" emerge =profanity-9999
+```
+
+Or to link with expat use:
+
+```
+USE="-xml" emerge =profanity-9999
 ```
 
 To install a particular release run the following:
@@ -95,11 +108,20 @@ or:
 layman -s stuff  # to update an existing overlay
 ```
 
-followed by:
+Profanity must be linked with the same XML parser library used with Libstrophe.
+
+To link with libxml2 use the following:
 
 ```
-emerge profanity
-emerge =profanity-0.1.8  # to specify a particular version
+USE="xml" emerge profanity
+USE="xml" emerge =profanity-0.1.9  # to specify a particular version
+```
+
+Or to link with expat use:
+
+```
+USE="-xml" emerge profanity
+USE="-xml" emerge =profanity-0.1.9  # to specify a particular version
 ```
 
 ## Arch
