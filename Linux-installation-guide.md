@@ -19,8 +19,8 @@ Download the latest source zip from the [downloads page](https://github.com/boot
 Unzip the file and `cd` into the directory e.g:
 
 ```
-unzip profanity-0.1.8.zip
-cd profanity-0.1.8
+tar -xvf profanity-0.1.9.tar.gz
+cd profanity-0.1.9
 ```
 
 Run the installer:
@@ -62,8 +62,8 @@ Download the latest source zip from the [downloads page](https://github.com/boot
 Unzip the file and `cd` into the directory e.g:
 
 ```
-unzip profanity-0.1.8.zip
-cd profanity-0.1.8
+tar -xvf profanity-0.1.9.tar.gz
+cd profanity-0.1.9
 ```
 
 Run the installer:
