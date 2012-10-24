@@ -19,8 +19,8 @@ C:\cygwin\home\james
 Unzip the file and `cd` into the directory e.g:
 
 ```
-unzip profanity-0.1.8.zip
-cd profanity-0.1.8
+unzip profanity-0.1.9.zip
+cd profanity-0.1.9
 ```
 
 Run the installer:
