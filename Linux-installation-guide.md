@@ -74,54 +74,35 @@ Run the installer:
 
 ## Gentoo
 
-To install the latest development version from source on Gentoo, run the following:
+Profanity is available from the 'stuff' overlay. Do the following to install:
+
+Add the "stuff" overlay:
 
 ```
 layman -a stuff
+```
+
+or
+
+```
+layman -s stuff
+```
+
+to add new overlay or update an existing respectively.
+
+Install the package:
+
+```
+emerge profanity
+```
+  
+Profanity can be linked with either libxml2 or expat libraries. By default expat is used, set the 'xml' flag to link with libxml2,
+
+To install last develepment version, add net-im/profanity to package.keywords file:
+
+```
 echo "=net-im/profanity-9999 **" >> /etc/portage/package.keywords
-echo "=dev-libs/libstrophe-9999 **" >> /etc/portage/package.keywords
-```
-
-Profanity must be linked with the same XML parser library used with Libstrophe.
-
-To link with libxml2 use the following:
-
-```
-USE="xml" emerge =profanity-9999
-```
-
-Or to link with expat use:
-
-```
-USE="-xml" emerge =profanity-9999
-```
-
-To install a particular release run the following:
-
-```
-layman -a stuff # to add a new overlay
-```
-
-or:
-
-```
-layman -s stuff  # to update an existing overlay
-```
-
-Profanity must be linked with the same XML parser library used with Libstrophe.
-
-To link with libxml2 use the following:
-
-```
-USE="xml" emerge profanity
-USE="xml" emerge =profanity-0.1.9  # to specify a particular version
-```
-
-Or to link with expat use:
-
-```
-USE="-xml" emerge profanity
-USE="-xml" emerge =profanity-0.1.9  # to specify a particular version
+emerge =profanity-9999
 ```
 
 ## Arch
@@ -133,4 +114,3 @@ http://aur.archlinux.org/packages.php?ID=63780
 Instructions for installing from the AUR are at:
 
 https://wiki.archlinux.org/index.php/AUR_User_Guidelines#Installing_packages
-
