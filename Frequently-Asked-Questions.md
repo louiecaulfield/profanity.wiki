@@ -23,9 +23,9 @@ A: Yes, Profanity will run on Windows using Cygwin.  See the [[Windows Installat
 
 A: In principle it should run on a Mac.  In practice, I've not yet tried.
 
-### Q: Will Profanity work with Google Talk?
+### Q: Will Profanity work with Google Talk/Facebook chat?
 
-A: I've done minimal testing and it works fine.  It should have no problems as GTalk uses XMPP.
+A: I've done minimal testing and it works fine on both.  It should have no problems as they both use XMPP.
 
 ### Q: How do I install Profanity?
 
@@ -37,19 +37,23 @@ A: Some terminal have a key binding for F1 to open help.  You'll need to change 
 
 ### Q: Can Profanity notify me when people are typing a message to me?
 
-A: Yes, since version 0.1.7.  See the `/typing` command.
+A: Yes, since version 0.1.7.  See the `/intype` and `/notify typing` commands.
 
 ### Q: Does Profanity send typing notifications when I am composing a message to someone?
 
-A: Currently not, this will probably be in a future release as a user preference.
+A: This is in latest source builds and will be in release 0.1.10.
+
+### Q: Can I use profanity to manage my subscriptions to other users?
+
+A: Currently not but this is planned for release 0.1.10.
 
 ### Q: Can I connect to more than one account at a time?
 
-A: Currently not, but this will probably be implemented in a future release.
+A: No, the recommended way is to use multiple terminals or GNU Screen.
 
 ### Q: Can I use Profanity with MSN/Yahoo/AIM etc?
 
-A: Currently not, only the XMPP chat protocol is supported.
+A: No, only the XMPP chat protocol is supported.
 
 ### Q: Can I use Profanity in chat rooms (Multi User Chat)?
 
