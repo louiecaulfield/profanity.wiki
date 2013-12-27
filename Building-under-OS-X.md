@@ -1,6 +1,6 @@
 I suppose you already got git working on your command line. If not, you're probably in the wrong place.
 
-Install [macports](http://www.macports.org/). Not fink, since it's version of glib is too old. (If this is too hard, just keep on using your GUI XMPP client)
+Install [macports](http://www.macports.org/). Not fink, since its version of glib is too old. (If this is too hard, just keep on using your GUI XMPP client)
 
 Get the required tools, executing
 ```
