@@ -14,7 +14,7 @@ $ cd libstrophe
 $ ./bootstrap.sh
 $ ./configure
 $ make && sudo make install
-``
+```
 You will get some warnings, but we don't care about that right now.
 
 Then, assuming macports is installed in `/opt/local` (which is the case if you just followed the GUI), go to the directory where you checked out profanity and run
@@ -25,6 +25,6 @@ $ make
 ```
 The `LDFLAGS=-L/opt/local/lib` variable tells `./configure` to find your non-mac libraries in macports library folder `/opt/local/lib`.
 
-Done! Now you might want to try out profanity locally before injecting it into your system with `make install`.
+Done! Now you might want to try out profanity locally before injecting it into your system with `make install`. In fact, there's no real reason to copy it over if you ask me, you could just run it from the build directory.
 
 In case you want to control where `make install` is going to ejaculate the binary and whatever other files make decides to copy over, run `./configure` with the `--prefix`. Even better: read it's manual with `./configure --help`
