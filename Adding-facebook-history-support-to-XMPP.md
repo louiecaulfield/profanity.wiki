@@ -1,0 +1,5 @@
+If you open facebook.com in a browser and are logged in to a XMPP client to chat.facebook.com, messages are no longer delivered over XMPP, as if otherwise they would be forwarded to facebook's XMPP server. This messes up your chat log. On top of that, it is not supported to pull in XMPP chat history with facebook's implementation.
+
+To change that, one would have to access the facebook mailbox through facebook's API. Currently, this is only possible by using a browser window in which the user would grant mailbox access to that XMPP client. Facebook is testing a [simpler authentication method for dumb devices or apps](https://developers.facebook.com/docs/facebook-login/using-login-with-devices), yet this is not generally available yet.
+
+Until then, I think adding facebook history support to XMPP, and more specifically to profanity, is too much work and too dirty.
