@@ -25,6 +25,14 @@ $ make
 ```
 The `LDFLAGS=-L/opt/local/lib` variable tells `./configure` to find your non-mac libraries in macports library folder `/opt/local/lib`.
 
+If setting LDFLAGS does not work for you, configure may not be able to find the readline directory. Here is a jury rig fix (if not using readline 6.3, change as necessary):
+$ cd /usr/local
+$ sudo mkdir opt && cd opt
+$ sudo mkdir readline && cd readline
+$ sudo mkdir lib && cd lib
+$ sudo ln -s /opt/local/lib/libreadline.6.3.dylib libreadline.6.3.dylib
+
+
 Done! Now you might want to try out profanity locally before injecting it into your system with `make install`. In fact, there's no real reason to copy it over if you ask me, you could just run it from the build directory.
 
 In case you want to control where `make install` is going to ejaculate the binary and whatever other files make decides to copy over, run `./configure` with the `--prefix`. Even better: read it's manual with `./configure --help`
