@@ -9,7 +9,7 @@ $ sudo port install automake autoconf pkgconfig glib2 curl
 
 You'll also need to get libstrophe, so in whatever directory suits you:
 ```
-$ git clone https://github.com/metajack/libstrophe.git
+$ git clone https://github.com/strophe/libstrophe.git
 $ cd libstrophe
 $ ./bootstrap.sh
 $ ./configure
