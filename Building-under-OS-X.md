@@ -5,6 +5,7 @@ Install [macports](http://www.macports.org/). Not fink, since its version of gli
 Get the required tools, executing
 ```
 $ sudo port install automake autoconf pkgconfig glib2 curl
+$ sudo port install ossp-uuid
 ```
 
 You'll also need to get libstrophe, so in whatever directory suits you:
